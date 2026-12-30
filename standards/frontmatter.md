@@ -40,7 +40,7 @@ This page explains how it works. Uppercase keywords follow
 | `technology` | Concepts with `type: Technology` | `resource`, `x-cb-stance`, `x-cb-cncf` |
 | `paper` | Concepts with `type: Paper` | `resource` becomes required |
 | `research-question` | Concepts with `type: Research Question` | `x-cb-progress` |
-| `standards-doc` | `standards/*.md` | Who owns a rule and how it is enforced |
+| `standards-doc` | `standards/*.md`, except `README.md` | Who owns a rule and how it is enforced |
 | `skill` | `SKILL.md` in `.claude/skills/` and `plugins/*/skills/` | Claude Code's skill fields |
 
 Fields in `domains/` follow the
