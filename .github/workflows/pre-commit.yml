@@ -19,4 +19,6 @@ jobs:
           version: latest
           enable-cache: true
           cache-dependency-glob: pyproject.toml
+        env:
+          UV_VENV_SEED: "1"  # pre-commit/action needs pip
       - uses: pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd  # v3.0.1

@@ -33,6 +33,7 @@
     "testpaths",
     "Thoughtworks",
     "unreviewed",
+    "venv",
     "virtualenv"
   ]
 }
