@@ -1,4 +1,4 @@
-# Frontmatter schema registry, checked by `make brain/lint` (src/candiedbrain/cli.py).
+# Frontmatter schema registry, checked by `make brain/lint` (src/candiedbrain/frontmatter.py).
 # See standards/frontmatter.md for the guide.
 #
 # A file is checked against every schema whose `match` globs cover it and whose

@@ -3,7 +3,7 @@ domain: documentation
 applyTo: "domains/**/*.md,standards/*.md,.claude/skills/**/SKILL.md,plugins/*/skills/**/SKILL.md"
 status: enforced
 owners: [CandiedCode]
-enforced_by: make brain/lint (src/candiedbrain/cli.py)
+enforced_by: make brain/lint (src/candiedbrain/frontmatter.py)
 ---
 
 # Frontmatter
@@ -109,5 +109,5 @@ Errors fail the check. Warnings don't.
 
 Bad or missing frontmatter, broken field rules and unlisted fields are reported for
 every covered file. The rest apply only to `domains/`, and run once a doc's fields
-are valid. They live in `src/candiedbrain/cli.py` because they compare several
+are valid. They live in `src/candiedbrain/frontmatter.py` because they compare several
 fields or files.
