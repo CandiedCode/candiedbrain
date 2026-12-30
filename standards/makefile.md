@@ -3,7 +3,7 @@ domain: make
 applyTo: "**/Makefile,**/Makefile.*"
 status: enforced
 owners: [CandiedCode]
-enforced_by: make brain/lint (src/candiedbrain/cli.py), checkmake (.pre-commit-config.yaml, checkmake.ini)
+enforced_by: make brain/lint (src/candiedbrain/makefile.py), checkmake (.pre-commit-config.yaml, checkmake.ini)
 ---
 
 # Makefile

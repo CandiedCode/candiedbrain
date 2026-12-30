@@ -13,6 +13,11 @@ repos:
       - id: checkmake
         # By default it also matches standards/makefile.md.
         files: '(^|/)Makefile$'
+  - repo: https://github.com/streetsidesoftware/cspell-cli
+    rev: v10.7.0
+    hooks:
+      # Add valid words to cspell.json.
+      - id: cspell
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # Ruff version.
     rev: v0.17.8
@@ -34,3 +39,48 @@ repos:
       - id: yamllint
         args: [--strict]
         types_or: [yaml]
+  - repo: local
+    hooks:
+      # These commands read the whole repo, so they don't take filenames.
+      - id: brain-index
+        name: brain index
+        entry: uv run --locked brain index
+        language: system
+        pass_filenames: false
+        files: |
+          (?x)^(
+            domains/.*\.md|
+            src/candiedbrain/.*\.py
+          )$
+      - id: brain-lint
+        name: brain lint
+        entry: uv run --locked brain lint
+        language: system
+        pass_filenames: false
+        # Keep in step with the `match` globs in standards/frontmatter.yml.
+        files: |
+          (?x)^(
+            domains/.*\.md|
+            standards/.*\.(md|yml)|
+            (\.claude|plugins/[^/]+)/skills/.*SKILL\.md|
+            Makefile[^/]*|
+            src/candiedbrain/.*\.py
+          )$
+      - id: pytest
+        name: pytest
+        entry: uv run --locked pytest -q
+        language: system
+        pass_filenames: false
+        files: |
+          (?x)^(
+            (src|tests)/.*\.py|
+            standards/frontmatter\.yml|
+            pyproject\.toml|
+            uv\.lock
+          )$
+      - id: bandit
+        name: bandit
+        entry: uv run --locked bandit -q -r src
+        language: system
+        pass_filenames: false
+        files: ^src/.*\.py$

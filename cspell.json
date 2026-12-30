@@ -1,0 +1,38 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "ignorePaths": [
+    ".gitignore",
+    "uv.lock"
+  ],
+  "words": [
+    "candiedbrain",
+    "caplog",
+    "capsys",
+    "checkmake",
+    "Cwagenberg",
+    "docstrings",
+    "evals",
+    "frontmatter",
+    "gsub",
+    "makefiles",
+    "maxbodylength",
+    "nokf",
+    "Nygard",
+    "ONESHELL",
+    "pathlib",
+    "pycache",
+    "pydocstyle",
+    "pylint",
+    "pyproject",
+    "pytest",
+    "pyyaml",
+    "RLENGTH",
+    "RSTART",
+    "SHELLFLAGS",
+    "testpaths",
+    "Thoughtworks",
+    "unreviewed",
+    "virtualenv"
+  ]
+}

@@ -54,9 +54,6 @@ ban-relative-imports = "all"
 
 [lint.per-file-ignores]
 "tests/**" = [
-    "ANN",  # pytest supplies the arguments
-    "D",  # Test names say what they check
-    "PLR2004",  # Expected values are clearer inline
     "S101",  # pytest uses assert
 ]
 
