@@ -1,0 +1,8 @@
+---
+extends: default
+
+rules:
+  line-length: disable
+  truthy:
+    # GitHub Actions workflows use `on:` as a key.
+    check-keys: false

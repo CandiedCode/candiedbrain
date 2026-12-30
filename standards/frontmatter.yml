@@ -1,0 +1,153 @@
+# Frontmatter schema registry, checked by `make brain/lint` (src/candiedbrain/cli.py).
+# See standards/frontmatter.md for the guide.
+#
+# A file is checked against every schema whose `match` globs cover it and whose
+# `when` values equal its frontmatter. To cover a new file family or concept
+# type, add an entry here; no code change is needed.
+#
+# Schema keys: id, description, match, exclude (globs), when (field: value), fields
+# Field keys:  description, required, type (string | integer | boolean | list | object),
+#              enum, pattern (full match), format (date-time | date-or-date-time),
+#              items (type of each list entry), fields (nested, for objects and
+#              lists of objects)
+#
+# Undeclared keys are allowed but reported as warnings, which catches typos.
+#
+# Names and meanings follow the Open Knowledge Format (OKF) v0.3. Keys starting
+# with `x-cb-` are this repo's own extensions, named the way OKF asks.
+---
+schemas:
+  - id: concept
+    description: Every knowledge doc. One file holds one idea.
+    match: ["domains/**/*.md"]
+    exclude: ["domains/README.md", "domains/**/index.md", "domains/**/log.md"]
+    fields:
+      type:
+        description: What kind of knowledge this is. See domains/README.md.
+        required: true
+        type: string
+        enum: [Learning, Practice, Technology, Paper, Research Question]
+      title:
+        description: The claim itself where possible, not just the topic.
+        required: true
+        type: string
+      description:
+        description: One sentence. Agents read it in the index to decide whether to open the doc.
+        required: true
+        type: string
+      status:
+        description: draft (not reviewed by a person) | stable | deprecated (kept for history).
+        required: true
+        type: string
+        enum: [draft, stable, deprecated]
+      x-cb-origin:
+        description: >
+          Where the idea came from, as a category. Never name a peer-group
+          member, their company, or a classmate.
+        required: true
+        type: string
+        enum: [peer-group, class, research, open-source, work, personal]
+      tags:
+        description: Cross-cutting topics. The folder already gives the domain.
+        type: list
+        items: string
+      resource:
+        description: Canonical URL of the thing described, such as a project or paper.
+        type: string
+        pattern: 'https?://\S+'
+      sources:
+        description: Public material the doc derives from. Cite one in the body as [^id].
+        type: list
+        items: object
+        fields:
+          resource: {required: true, type: string}
+          id: {type: string, pattern: '[a-z0-9][a-z0-9-]*'}
+          title: {type: string}
+          author: {type: string}
+          last_modified: {type: string, format: date-or-date-time}
+      generated:
+        description: Who wrote the current content, and when its meaning last changed.
+        type: object
+        fields:
+          by: {required: true, type: string, pattern: '(human|team|process):\S+|[^\s/:]+/[^\s/]+'}
+          at: {required: true, type: string, format: date-time}
+      verified:
+        description: >
+          Who checked the content, one entry per check. Entries older than
+          generated.at no longer count. Only `human:<github-login>` is human review.
+        type: list
+        items: object
+        fields:
+          by: {required: true, type: string, pattern: '(human|team|process):\S+|[^\s/:]+/[^\s/]+'}
+          at: {required: true, type: string, format: date-time}
+      stale_after:
+        description: When to check this again. Leave it out rather than guess.
+        type: string
+        format: date-or-date-time
+      superseded_by:
+        description: Path to the replacement. Only valid on a deprecated doc.
+        type: string
+
+  - id: technology
+    description: An open-source project or tool being tracked.
+    match: ["domains/**/*.md"]
+    when: {type: Technology}
+    fields:
+      resource: {required: true, type: string}
+      x-cb-stance:
+        description: My position, in Technology Radar terms. watch means no opinion yet.
+        required: true
+        type: string
+        enum: [watch, assess, trial, adopt, hold]
+      x-cb-cncf:
+        description: CNCF maturity level. Omit for projects outside the CNCF.
+        type: string
+        enum: [sandbox, incubating, graduated, archived]
+
+  - id: paper
+    description: Notes on one published paper.
+    match: ["domains/**/*.md"]
+    when: {type: Paper}
+    fields:
+      resource: {required: true, type: string}
+
+  - id: research-question
+    description: Something worth investigating, and how far it has got.
+    match: ["domains/**/*.md"]
+    when: {type: Research Question}
+    fields:
+      x-cb-progress:
+        required: true
+        type: string
+        enum: [open, exploring, answered, parked]
+
+  - id: standards-doc
+    description: Rules this repo holds itself to, as opposed to knowledge in domains/.
+    match: ["standards/*.md"]
+    fields:
+      domain:
+        description: The area the standard governs.
+        required: true
+        type: string
+      applyTo:
+        description: Comma-separated globs of the files it governs. Advisory.
+        type: string
+      status:
+        description: proposed | feedback | approved | enforced (checked automatically or in review).
+        required: true
+        type: string
+        enum: [proposed, feedback, approved, enforced]
+      owners: {required: true, type: list, items: string}
+      enforced_by:
+        description: The command or CI job that checks it.
+        type: string
+
+  - id: skill
+    description: Claude Code skills, repo-local and shipped in the plugin.
+    match: [".claude/skills/**/SKILL.md", "plugins/*/skills/**/SKILL.md"]
+    fields:
+      name: {required: true, type: string, pattern: '[a-z0-9]+(-[a-z0-9]+)*'}
+      description: {required: true, type: string}
+      argument-hint: {type: string}
+      disable-model-invocation: {type: boolean}
+      allowed-tools: {type: string}

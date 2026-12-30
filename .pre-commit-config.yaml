@@ -1,0 +1,21 @@
+---
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: CHANGELOG.md
+      - id: check-toml
+      - id: check-merge-conflict
+  - repo: https://github.com/checkmake/checkmake
+    rev: 59931d556f8f5cf4fbacf2c8390a8122ef7a881d  # frozen: v0.3.2
+    hooks:
+      - id: checkmake
+        # By default it also matches standards/makefile.md.
+        files: '(^|/)Makefile$'
+  - repo: https://github.com/adrienverge/yamllint.git
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        args: [--strict]
+        types_or: [yaml]

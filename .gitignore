@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Raw notes and transcripts. This repo is public: they never get committed.
+/inbox/
