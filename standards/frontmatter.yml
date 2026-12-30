@@ -124,6 +124,7 @@ schemas:
   - id: standards-doc
     description: Rules this repo holds itself to, as opposed to knowledge in domains/.
     match: ["standards/*.md"]
+    exclude: ["standards/README.md"]
     fields:
       domain:
         description: The area the standard governs.

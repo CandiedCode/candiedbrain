@@ -4,6 +4,7 @@
 
 - **Browse:** [domains/index.md](domains/index.md)
 - **How it's organized:** [domains/README.md](domains/README.md)
+- **Rules it follows:** [standards/](standards/README.md)
 - **Why it works this way:** [docs/adr/](docs/adr/)
 
 `domains/` follows the [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format),
