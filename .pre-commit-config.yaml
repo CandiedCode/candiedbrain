@@ -13,6 +13,21 @@ repos:
       - id: checkmake
         # By default it also matches standards/makefile.md.
         files: '(^|/)Makefile$'
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Ruff version.
+    rev: v0.17.8
+    hooks:
+      # Run the linter.
+      - id: ruff-check
+        types_or: [python, pyi, jupyter, pyproject]
+        args: [--fix]
+      # Run the formatter.
+      - id: ruff-format
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    # uv version.
+    rev: 0.14.0
+    hooks:
+      - id: uv-lock
   - repo: https://github.com/adrienverge/yamllint.git
     rev: v1.38.0
     hooks:

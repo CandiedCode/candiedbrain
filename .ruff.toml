@@ -1,0 +1,64 @@
+line-length = 140
+preview = true
+
+[format]
+docstring-code-format = true
+
+[lint]
+# Preview rules only run when named in full, such as the DOC rules below.
+explicit-preview-rules = true
+extend-select = [
+    "A",  # Names that hide Python builtins
+    "ANN",  # Type annotations
+    "ARG",  # Unused arguments
+    "B",  # Likely bugs
+    "BLE",  # Catching every exception
+    "C4",  # Simpler comprehensions
+    "C90",  # Functions that are too complex
+    "D",  # Docstrings
+    "D401",  # First line says what to do: "Return", not "Returns"
+    "D404",  # First word isn't "This"
+    "DOC102",  # Documents an argument that doesn't exist
+    "DOC201",  # Missing Returns section
+    "DOC402",  # Missing Yields section
+    "DOC403",  # Yields section that isn't needed
+    "DOC501",  # Missing Raises entry
+    "DTZ",  # Dates and times without a timezone
+    "E",  # Style errors
+    "ERA",  # Commented-out code
+    "F",  # Unused or undefined names
+    "I",  # Import order
+    "N",  # Naming
+    "PERF",  # Slow patterns
+    "PGH",  # Blanket ignore comments
+    "PL",  # Pylint
+    "PTH",  # pathlib instead of os.path
+    "RET",  # Return statements
+    "RSE",  # Raise statements
+    "RUF",  # Ruff's own rules
+    "S",  # Security, from bandit
+    "SIM",  # Simpler code
+    "TC",  # Imports used only for types
+    "TID",  # Import style
+    "TRY",  # Exception handling
+    "UP",  # Current Python syntax
+    "W",  # Style warnings
+]
+ignore = [
+    "ANN401",  # YAML values really can be any type
+    "TRY003",  # Short messages written where the error is raised are easier to read
+]
+
+[lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[lint.per-file-ignores]
+"tests/**" = [
+    "ANN",  # pytest supplies the arguments
+    "D",  # Test names say what they check
+    "PLR2004",  # Expected values are clearer inline
+    "S101",  # pytest uses assert
+]
+
+[lint.pydocstyle]
+convention = "google"
